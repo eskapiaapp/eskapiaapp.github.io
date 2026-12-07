@@ -30,6 +30,9 @@
   summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 20px; line-height: 1; }
   details[open] summary::after { content: "−"; }
   details p { margin: 0; padding: 0 16px 16px; color: var(--secondaire); }
+  details ul { margin: 0; padding: 0 16px 16px 36px; color: var(--secondaire); }
+  details li + li { margin-top: 8px; }
+  details strong { color: var(--texte); }
   .contact { padding: 20px 16px; }
   .contact p { margin: 0 0 12px; color: var(--secondaire); }
   .email { display: inline-block; font-weight: 600; color: var(--accent); font-size: 18px;
@@ -71,6 +74,37 @@
         <p>Vérifiez que la localisation est autorisée pour Eskapia et que vous êtes bien sur place.
           Chaque lieu à énigme demande au moins 5 minutes, et une partie se joue en 24 heures au plus.
           Si le blocage continue, écrivez-nous en précisant le lieu.</p>
+      </details>
+      <details id="geolocalisation" data-ancre="geolocalisation">
+        <summary>Je suis sur place mais la géolocalisation ne me trouve pas, ou le lieu ne s’ouvre pas</summary>
+        <p>En ville, entre les immeubles et dans la foule, le téléphone peut se tromper de plusieurs dizaines
+          de mètres. Ces astuces règlent la plupart des cas :</p>
+        <ul>
+          <li><strong>Activez la position exacte.</strong> Autorisez la localisation pour Eskapia « Lorsque l’app
+            est active », avec la position exacte. Sur iPhone : Réglages → Eskapia → Position → activez
+            « Position exacte ». Sur Android : Paramètres → Applications → Eskapia → Autorisations → Position →
+            activez « Utiliser la position exacte ». En position approximative, le téléphone peut vous placer
+            à plus d’un kilomètre.</li>
+          <li><strong>Allumez le Wi-Fi</strong>, même sans vous connecter à un réseau : le téléphone s’en sert pour
+            se situer plus précisément en ville. Sur Android, vérifiez aussi que « Précision de la localisation
+            Google » est activée (Paramètres → Position).</li>
+          <li><strong>Laissez le suivi GPS allumé.</strong> Dans l’application, Réglages → « Suivi GPS en continu »
+            doit être activé. Sinon, votre position n’avance pas pendant que vous marchez.</li>
+          <li><strong>Gardez Eskapia à l’écran.</strong> La position ne se met à jour que lorsque l’application est
+            ouverte et l’écran allumé.</li>
+          <li><strong>Rapprochez-vous du centre du lieu</strong>, à découvert, loin des façades et des porches.
+            Attendez une dizaine de secondes, puis faites quelques pas : la position se recalcule à chaque
+            déplacement de quelques mètres. Dans la liste des lieux, la distance qui vous reste s’affiche à côté
+            du nom. Sur la carte en plein écran, touchez l’épingle du lieu pour voir sa zone.</li>
+          <li><strong>Vérifiez la connexion internet.</strong> La validation d’un lieu passe par nos serveurs.
+            Si « Serveur injoignable » s’affiche (ce qui arrive souvent pendant les grands événements, quand le
+            réseau mobile est saturé), faites quelques pas, ou revenez à l’écran d’accueil du téléphone puis
+            rouvrez Eskapia : la connexion repart.</li>
+          <li><strong>Ouvrez la fiche du bon endroit.</strong> Un lieu validé s’ouvre depuis la liste des lieux.
+            Sur la carte en plein écran, touchez son épingle deux fois : le premier appui montre la zone, le
+            second ouvre la fiche.</li>
+        </ul>
+        <p>Toujours rien ? Écrivez-nous en indiquant le lieu, l’heure et votre identifiant.</p>
       </details>
       <details>
         <summary>Je change de téléphone</summary>
@@ -150,6 +184,34 @@
           place takes at least 5 minutes, and a game must be played within 24 hours. If you are still
           stuck, write to us and tell us which place.</p>
       </details>
+      <details data-ancre="geolocalisation">
+        <summary>I’m on site but location can’t find me, or the place won’t open</summary>
+        <p>In a city, between buildings and in crowds, a phone can be off by several tens of metres. These
+          tips fix most cases:</p>
+        <ul>
+          <li><strong>Turn on precise location.</strong> Allow location for Eskapia “While Using the App”, with
+            precise location. On iPhone: Settings → Eskapia → Location → turn on “Precise Location”. On Android:
+            Settings → Apps → Eskapia → Permissions → Location → turn on “Use precise location”. With approximate
+            location, your phone may place you more than a kilometre away.</li>
+          <li><strong>Turn Wi-Fi on</strong>, even without joining a network: the phone uses it to locate itself
+            more precisely in town. On Android, also check that “Google Location Accuracy” is on
+            (Settings → Location).</li>
+          <li><strong>Keep GPS tracking on.</strong> In the app, Settings → “Continuous GPS tracking” must be on.
+            Otherwise your position does not move while you walk.</li>
+          <li><strong>Keep Eskapia on screen.</strong> Your position only updates while the app is open and the
+            screen is on.</li>
+          <li><strong>Move towards the centre of the place</strong>, in the open, away from façades and archways.
+            Wait about ten seconds, then take a few steps: your position is recalculated every few metres. In the
+            list of places, the distance left is shown next to each name. On the full-screen map, tap the place’s
+            pin to see its zone.</li>
+          <li><strong>Check your internet connection.</strong> A place is validated through our servers. If
+            “Server unreachable” appears (common at big events, when the mobile network is saturated), take a few
+            steps, or go to your phone’s home screen and reopen Eskapia: the connection restarts.</li>
+          <li><strong>Open the page the right way.</strong> A validated place opens from the list of places. On the
+            full-screen map, tap its pin twice: the first tap shows the zone, the second opens the page.</li>
+        </ul>
+        <p>Still nothing? Write to us with the place, the time and your ID.</p>
+      </details>
       <details>
         <summary>I’m changing phones</summary>
         <p>Before you switch, link your account to Google or an e-mail address in Settings → Account.
@@ -220,6 +282,28 @@
         <summary>某个地点无法验证，或游戏卡住了</summary>
         <p>请确认已允许 Eskapia 使用定位，并且你确实在现场。每个谜题地点至少需要 5 分钟，
           一局游戏最长 24 小时。如果仍然卡住，请写信告诉我们是哪个地点。</p>
+      </details>
+      <details data-ancre="geolocalisation">
+        <summary>我已到达现场，但定位找不到我，或地点无法打开</summary>
+        <p>在城市里，楼宇之间和人群中，手机定位可能偏差几十米。以下方法可以解决大多数情况：</p>
+        <ul>
+          <li><strong>开启精确位置。</strong>允许 Eskapia “使用 App 期间”访问位置，并开启精确位置。
+            iPhone：设置 → Eskapia → 位置 → 打开“精确位置”。Android：设置 → 应用 → Eskapia → 权限 → 位置 →
+            打开“使用确切位置”。如果使用大致位置，手机可能把你定位在一公里以外。</li>
+          <li><strong>打开 Wi-Fi</strong>，即使不连接任何网络也可以：手机会借助它在城市中更准确地定位。
+            Android 用户还请确认已开启“Google 位置信息精确度”（设置 → 位置信息）。</li>
+          <li><strong>保持 GPS 定位开启。</strong>在应用中，设置 → “持续 GPS 定位”必须打开，
+            否则你走动时位置不会更新。</li>
+          <li><strong>让 Eskapia 保持在屏幕上。</strong>只有应用打开且屏幕亮着时，位置才会更新。</li>
+          <li><strong>走向地点的中心</strong>，选择开阔处，远离建筑立面和门廊。等待十秒左右，再走几步：
+            每移动几米，位置就会重新计算。在地点列表中，每个名称旁会显示剩余距离。在全屏地图上，
+            点击地点的图钉即可查看它的范围。</li>
+          <li><strong>检查网络连接。</strong>地点需要通过我们的服务器验证。如果出现“无法连接服务器”
+            （大型活动期间移动网络拥堵时很常见），请走几步，或回到手机主屏幕后重新打开 Eskapia，连接会恢复。</li>
+          <li><strong>用正确的方式打开页面。</strong>已验证的地点可以在地点列表中打开。在全屏地图上，
+            请点击图钉两次：第一次显示范围，第二次打开页面。</li>
+        </ul>
+        <p>仍然不行？请写信告诉我们地点、时间和你的识别码。</p>
       </details>
       <details>
         <summary>我要更换手机</summary>
